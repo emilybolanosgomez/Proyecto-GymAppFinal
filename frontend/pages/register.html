@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Registro</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <div class="card">
+
+    <h1>GymApp</h1>
+
+    <h2>Crear Cuenta</h2>
+
+    <form id="formRegister">
+
+      <input
+        type="text"
+        id="nombre"
+        placeholder="Nombre"
+        required
+      >
+
+      <input
+        type="text"
+        id="apellido1"
+        placeholder="Primer apellido"
+        required
+      >
+
+      <input
+        type="text"
+        id="apellido2"
+        placeholder="Segundo apellido"
+      >
+
+      <input
+        type="text"
+        id="cedula"
+        placeholder="Cédula"
+        required
+      >
+
+      <input
+        type="text"
+        id="telefono"
+        placeholder="Teléfono"
+      >
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Correo"
+        required
+      >
+
+      <input
+        type="text"
+        id="direccion"
+        placeholder="Dirección"
+      >
+
+      <input
+        type="date"
+        id="fecha_nac"
+      >
+
+      <input
+        type="password"
+        id="clave"
+        placeholder="Contraseña"
+        required
+      >
+
+      <!-- ROL -->
+      <select id="rol" required>
+
+        <option value="">
+          Seleccionar rol
+        </option>
+
+        <option value="cliente">
+          Cliente
+        </option>
+
+        <option value="entrenador">
+          Entrenador
+        </option>
+
+      </select>
+
+      <!-- ESPECIALIDAD -->
+      <input
+        type="text"
+        id="especialidad"
+        placeholder="Especialidad entrenador"
+      >
+
+      <button type="submit">
+
+        Registrarse
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script src="../js/register.js"></script>
+
+</body>
+</html>

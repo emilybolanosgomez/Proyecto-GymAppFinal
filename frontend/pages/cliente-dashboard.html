@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="page_title">Mi Panel - GymApp</title>
+
+<link rel="stylesheet" href="../css/cliente-dashboard.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">G</div>
+
+        <div>
+            <h1>GymApp</h1>
+            <span data-i18n="my_training">MI ENTRENAMIENTO</span>
+        </div>
+    </div>
+
+
+    <nav class="menu">
+
+        <button class="menu-item active" data-section="inicio">
+            <span>⌂</span>
+            <span data-i18n="home">Inicio</span>
+        </button>
+
+        <button class="menu-item" data-section="rutinas">
+            <span>🏋</span>
+            <span data-i18n="my_routines">Mis rutinas</span>
+        </button>
+
+        <button class="menu-item" data-section="progreso">
+            <span>📈</span>
+            <span data-i18n="my_progress">Mi progreso</span>
+        </button>
+
+        <button class="menu-item" data-section="pagos">
+            <span>💳</span>
+            <span data-i18n="my_payments">Mis pagos</span>
+        </button>
+
+        <button class="menu-item" data-section="asistencias">
+            <span>📅</span>
+            <span data-i18n="attendance">Asistencias</span>
+        </button>
+
+        <button class="menu-item" data-section="historial">
+            <span>🕘</span>
+            <span data-i18n="history">Historial</span>
+        </button>
+
+        <button class="menu-item" data-section="perfil">
+            <span>👤</span>
+            <span data-i18n="my_profile">Mi perfil</span>
+        </button>
+
+    </nav>
+
+
+    <!-- MODO CLARO / OSCURO -->
+
+    <button id="themeToggle" type="button">
+        ☀️ <span data-i18n="light_mode">Claro</span>
+    </button>
+
+
+    <!-- IDIOMA -->
+
+    <button
+      id="languageToggle"
+      type="button"
+      onclick="toggleLanguage()">
+
+     🇺🇸 <span data-i18n="language.button">English</span>
+
+    </button>
+
+
+    <div class="sidebar-bottom">
+
+        <button class="logout-button" onclick="logout()">
+            <span>↪</span>
+            <span data-i18n="logout">Cerrar sesión</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="mobile-brand">
+
+            <div class="brand-icon">G</div>
+
+            <strong>GymApp</strong>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+            </div>
+
+
+            <div class="user-mini">
+
+                <div class="avatar" id="avatarIniciales">
+                    --
+                </div>
+
+                <div>
+
+                    <strong id="topNombre">
+                        Cargando...
+                    </strong>
+
+                    <span data-i18n="client">
+                        Cliente
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <div class="content">
+
+
+        <!-- ================= INICIO ================= -->
+
+        <section id="section-inicio" class="section active">
+
+            <div class="welcome">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="my_panel">
+                        MI PANEL
+                    </span>
+
+                    <h2>
+
+                        <span data-i18n="hello">
+                            Hola
+                        </span>,
+
+                        <span id="nombreUsuario">
+                            Cargando...
+                        </span>
+
+                        👋
+
+                    </h2>
+
+                    <p data-i18n="dashboard_description">
+                        Aquí puedes consultar todo lo relacionado con tu entrenamiento.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-decoration">
+                    <span>TRAIN</span>
+                </div>
+
+            </div>
+
+
+
+            <!-- ESTADÍSTICAS -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        🏋
+                    </div>
+
+                    <div>
+
+                        <span data-i18n="routines">
+                            Rutinas
+                        </span>
+
+                        <strong id="totalRutinas">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <span data-i18n="attendance">
+                            Asistencias
+                        </span>
+
+                        <strong id="totalAsistencias">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        💳
+                    </div>
+
+                    <div>
+
+                        <span data-i18n="payments">
+                            Pagos
+                        </span>
+
+                        <strong id="totalPagos">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        📈
+                    </div>
+
+                    <div>
+
+                        <span data-i18n="progress">
+                            Progresos
+                        </span>
+
+                        <strong id="totalProgreso">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DOS COLUMNAS -->
+
+            <div class="dashboard-columns">
+
+
+                <!-- RUTINA ACTUAL -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="eyebrow" data-i18n="training">
+                                ENTRENAMIENTO
+                            </span>
+
+                            <h3 data-i18n="my_routine">
+                                Mi rutina
+                            </h3>
+
+                        </div>
+
+
+                        <button
+                            class="text-button"
+                            onclick="mostrarSeccion('rutinas')"
+                            data-i18n="see_all"
+                        >
+                            Ver todas →
+                        </button>
+
+                    </div>
+
+
+                    <div id="resumenRutina">
+
+                        <div
+                            class="loading"
+                            data-i18n="loading_routine"
+                        >
+                            Cargando rutina...
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ÚLTIMO PROGRESO -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="eyebrow" data-i18n="progress">
+                                PROGRESO
+                            </span>
+
+                            <h3 data-i18n="last_update">
+                                Última actualización
+                            </h3>
+
+                        </div>
+
+
+                        <button
+                            class="text-button"
+                            onclick="mostrarSeccion('progreso')"
+                            data-i18n="see_progress"
+                        >
+                            Ver progreso →
+                        </button>
+
+                    </div>
+
+
+                    <div id="resumenProgreso">
+
+                        <div
+                            class="loading"
+                            data-i18n="loading_progress"
+                        >
+                            Cargando progreso...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACTIVIDAD RECIENTE -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="eyebrow" data-i18n="activity">
+                            ACTIVIDAD
+                        </span>
+
+                        <h3 data-i18n="recent_activity">
+                            Actividad reciente
+                        </h3>
+
+                    </div>
+
+
+                    <button
+                        class="text-button"
+                        onclick="mostrarSeccion('historial')"
+                        data-i18n="see_history"
+                    >
+                        Ver historial →
+                    </button>
+
+                </div>
+
+
+                <div id="actividadReciente">
+
+                    <div
+                        class="loading"
+                        data-i18n="loading_activity"
+                    >
+                        Cargando actividad...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= RUTINAS ================= -->
+
+        <section id="section-rutinas" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="training">
+                        ENTRENAMIENTO
+                    </span>
+
+                    <h2 data-i18n="my_routines">
+                        Mis rutinas
+                    </h2>
+
+                    <p data-i18n="routines_description">
+                        Consulta tus rutinas y ejercicios asignados.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="rutinasContainer">
+
+                <div
+                    class="loading"
+                    data-i18n="loading_routines"
+                >
+                    Cargando rutinas...
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PROGRESO ================= -->
+
+        <section id="section-progreso" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="tracking">
+                        SEGUIMIENTO
+                    </span>
+
+                    <h2 data-i18n="my_progress">
+                        Mi progreso
+                    </h2>
+
+                    <p data-i18n="progress_description">
+                        Revisa la evolución de tus medidas y peso.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="progresoContainer">
+
+                <div
+                    class="loading"
+                    data-i18n="loading_progress"
+                >
+                    Cargando progreso...
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PAGOS ================= -->
+
+        <section id="section-pagos" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="administration">
+                        ADMINISTRACIÓN
+                    </span>
+
+                    <h2 data-i18n="my_payments">
+                        Mis pagos
+                    </h2>
+
+                    <p data-i18n="payments_description">
+                        Consulta tus pagos registrados.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="pagosContainer">
+
+                <div
+                    class="loading"
+                    data-i18n="loading_payments"
+                >
+                    Cargando pagos...
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ASISTENCIAS ================= -->
+
+        <section id="section-asistencias" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="activity">
+                        ACTIVIDAD
+                    </span>
+
+                    <h2 data-i18n="my_attendance">
+                        Mis asistencias
+                    </h2>
+
+                    <p data-i18n="attendance_description">
+                        Consulta tu historial de visitas al gimnasio.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="asistenciasContainer">
+
+                <div
+                    class="loading"
+                    data-i18n="loading_attendance"
+                >
+                    Cargando asistencias...
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= HISTORIAL ================= -->
+
+        <section id="section-historial" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="history">
+                        HISTORIAL
+                    </span>
+
+                    <h2 data-i18n="my_activity">
+                        Mi actividad
+                    </h2>
+
+                    <p data-i18n="history_description">
+                        Consulta los movimientos registrados en tu cuenta.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div id="historialContainer">
+
+                    <div
+                        class="loading"
+                        data-i18n="loading_history"
+                    >
+                        Cargando historial...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PERFIL ================= -->
+
+        <section id="section-perfil" class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow" data-i18n="account">
+                        CUENTA
+                    </span>
+
+                    <h2 data-i18n="my_profile">
+                        Mi perfil
+                    </h2>
+
+                    <p data-i18n="profile_description">
+                        Actualiza tus datos personales.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-grid">
+
+
+                <!-- TARJETA PERFIL -->
+
+                <div class="panel profile-card">
+
+                    <div
+                        class="profile-avatar"
+                        id="perfilAvatar"
+                    >
+                        --
+                    </div>
+
+
+                    <h3 id="perfilNombre">
+                        Cargando...
+                    </h3>
+
+
+                    <span id="perfilEmail">
+                        --
+                    </span>
+
+
+                    <div
+                        class="profile-role"
+                        data-i18n="client"
+                    >
+                        CLIENTE
+                    </div>
+
+                </div>
+
+
+
+                <!-- DATOS PERSONALES -->
+
+                <div class="panel">
+
+                    <form id="perfilForm">
+
+                        <div class="form-grid">
+
+
+                            <div class="field">
+
+                                <label data-i18n="name">
+                                    Nombre
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="perfilNombreInput"
+                                >
+
+                            </div>
+
+
+
+                            <div class="field">
+
+                                <label data-i18n="first_last_name">
+                                    Primer apellido
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="perfilApellido1"
+                                >
+
+                            </div>
+
+
+
+                            <div class="field">
+
+                                <label data-i18n="second_last_name">
+                                    Segundo apellido
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="perfilApellido2"
+                                >
+
+                            </div>
+
+
+
+                            <div class="field">
+
+                                <label data-i18n="phone">
+                                    Teléfono
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="perfilTelefono"
+                                >
+
+                            </div>
+
+
+
+                            <div class="field full">
+
+                                <label data-i18n="address">
+                                    Dirección
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="perfilDireccion"
+                                >
+
+                            </div>
+
+
+
+                            <div class="field">
+
+                                <label data-i18n="birth_date">
+                                    Fecha de nacimiento
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="perfilFecha"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            id="perfilMensaje"
+                            class="form-message"
+                        ></div>
+
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            data-i18n="save_changes"
+                        >
+                            Guardar cambios
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAMBIAR CONTRASEÑA -->
+
+            <div class="panel password-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span
+                            class="eyebrow"
+                            data-i18n="security"
+                        >
+                            SEGURIDAD
+                        </span>
+
+                        <h3 data-i18n="change_password">
+                            Cambiar contraseña
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <form id="passwordForm">
+
+                    <div class="form-grid">
+
+
+                        <div class="field">
+
+                            <label data-i18n="current_password">
+                                Contraseña actual
+                            </label>
+
+                            <input
+                                type="password"
+                                id="claveActual"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label data-i18n="new_password">
+                                Nueva contraseña
+                            </label>
+
+                            <input
+                                type="password"
+                                id="nuevaClave"
+                                minlength="8"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        id="passwordMensaje"
+                        class="form-message"
+                    ></div>
+
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        data-i18n="update_password"
+                    >
+                        Actualizar contraseña
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="../js/cliente-dashboard.js"></script>
+
+<script src="../js/theme.js"></script>
+
+<script src="../js/i18n.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Panel Entrenador</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h2>Entrenador </h2>
+
+    <a href="./trainer-dashboard.html">
+      Dashboard
+    </a>
+
+    <a href="./rutinas.html">
+      Rutinas
+    </a>
+
+    <a href="./progreso.html">
+      Progreso
+    </a>
+
+    <a href="./asistencias.html">
+      Asistencias
+    </a>
+
+    <a href="./clientes.html">
+      Mis Clientes
+    </a>
+
+    <a href="./perfil-entrenador.html">
+      Mi Perfil
+    </a>
+
+    <button onclick="logout()">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="topbar">
+
+      <h1 id="saludo">
+        Panel Entrenador
+      </h1>
+
+    </div>
+
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+      <div class="card-stat">
+
+        <h3>Clientes</h3>
+
+        <p id="totalClientes">
+          0
+        </p>
+
+      </div>
+
+      <div class="card-stat">
+
+        <h3>Rutinas</h3>
+
+        <p id="totalRutinas">
+          0
+        </p>
+
+      </div>
+
+      <div class="card-stat">
+
+        <h3>Asistencias</h3>
+
+        <p id="totalAsistencias">
+          0
+        </p>
+
+      </div>
+
+      <div class="card-stat">
+
+        <h3>Progresos</h3>
+
+        <p id="totalProgresos">
+          0
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- INFO -->
+    <div class="card">
+
+      <h2>Bienvenido entrenador</h2>
+
+      <p>
+        Desde aquí podrás administrar rutinas,
+        progreso y clientes.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="../js/authTrainer.js"></script>
+
+<script src="../js/trainer-dashboard.js"></script>
+
+</body>
+</html>

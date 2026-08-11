@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="clients.pageTitle">Clientes - GymApp</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+    /* =========================================
+       HERRAMIENTAS DE BÚSQUEDA Y FILTROS
+       ========================================= */
+
+    .clients-toolbar {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 250px;
+        position: relative;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 13px 16px 13px 42px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .search-box input:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 17px;
+    }
+
+    .filter-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-box label {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .filter-box select {
+        padding: 12px 35px 12px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+
+    /* =========================================
+       TABLA RESPONSIVE
+       ========================================= */
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .clients-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: collapse;
+    }
+
+    .clients-table th,
+    .clients-table td {
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-primary);
+    }
+
+    .clients-table th {
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .clients-table tr:hover {
+        background: var(--bg-elevated);
+    }
+
+    /* =========================================
+       ESTADOS
+       ========================================= */
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: var(--green-soft);
+        color: #16803c;
+    }
+
+    .status-inactive {
+        background: var(--red-soft);
+        color: #b42318;
+    }
+
+    /* =========================================
+       PAGINACIÓN
+       ========================================= */
+
+    .pagination-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .pagination-info {
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .pagination button {
+        min-width: 38px;
+        height: 38px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+
+    .pagination button:hover:not(:disabled) {
+        opacity: 0.8;
+    }
+
+    .pagination button.active {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+    }
+
+    .pagination button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    /* =========================================
+       MENSAJE SIN RESULTADOS
+       ========================================= */
+
+    .no-results {
+        text-align: center;
+        padding: 35px;
+        color: var(--text-secondary);
+    }
+
+    .card-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    #clientForm {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        align-items: start;
+    }
+
+    #clientForm .form-field:last-child,
+    #clientForm .form-submit-row {
+        grid-column: 1 / -1;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+
+    @media (max-width: 900px) {
+
+        #clientForm {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .clients-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .filter-box {
+            width: 100%;
+        }
+
+        .filter-box select {
+            flex: 1;
+        }
+
+        .pagination-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pagination {
+            justify-content: center;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .card {
+            overflow: hidden;
+        }
+
+        #clientForm {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .pagination button {
+            min-width: 34px;
+            height: 34px;
+            font-size: 12px;
+        }
+
+        .pagination-info {
+            text-align: center;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- =========================================
+     SIDEBAR
+     ========================================= -->
+
+<nav class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="sidebar-logo-icon">
+            🏋️
+        </div>
+
+        <h2>GymApp</h2>
+
+    </div>
+
+    <span class="sidebar-section" data-i18n="nav.main">
+        Principal
+    </span>
+
+    <a href="./dashboard.html">
+        <span class="nav-icon">▦</span>
+        <span data-i18n="nav.dashboard">Dashboard</span>
+    </a>
+
+    <a href="./clientes.html" class="active">
+        <span class="nav-icon">👥</span>
+        <span data-i18n="nav.clients">Clientes</span>
+    </a>
+
+    <a href="./entrenadores.html">
+        <span class="nav-icon">🏋</span>
+        <span data-i18n="nav.trainers">Entrenadores</span>
+    </a>
+
+    <span class="sidebar-section" data-i18n="nav.management">
+        Gestión
+    </span>
+
+    <a href="./membresias.html">
+        <span class="nav-icon">🎫</span>
+        <span data-i18n="nav.memberships">Membresías</span>
+    </a>
+
+    <a href="./rutinas.html">
+        <span class="nav-icon">📋</span>
+        <span data-i18n="nav.routines">Rutinas</span>
+    </a>
+
+    <a href="./asistencias.html">
+        <span class="nav-icon">✓</span>
+        <span data-i18n="nav.attendance">Asistencias</span>
+    </a>
+
+    <a href="./pagos.html">
+        <span class="nav-icon">💳</span>
+        <span data-i18n="nav.payments">Pagos</span>
+    </a>
+
+    <a href="./progreso.html">
+        <span class="nav-icon">📈</span>
+        <span data-i18n="nav.progress">Progreso</span>
+    </a>
+
+    <!-- CAMBIAR IDIOMA -->
+    <button
+        type="button"
+        id="languageToggle"
+        class="language-toggle"
+        onclick="toggleLanguage()">
+
+        🇺🇸 <span data-i18n="language.button">English</span>
+
+    </button>
+
+    <!-- TEMA -->
+    <button
+        type="button"
+        id="themeToggle"
+        class="theme-toggle">
+        🌙 Oscuro
+    </button>
+
+    <div class="sidebar-logout">
+
+        <button id="logoutBtn" type="button">
+            <span>↪</span>
+            <span data-i18n="nav.logout">Cerrar sesión</span>
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================
+     CONTENIDO
+     ========================================= -->
+
+<div class="content">
+
+    <div class="topbar">
+
+        <h1 data-i18n="clients.pageTitle">
+            Gestión de Clientes
+        </h1>
+
+    </div>
+
+
+    <!-- =====================================
+         FORMULARIO CREAR
+         ===================================== -->
+
+    <div class="card">
+
+        <h2 data-i18n="clients.addTitle">
+            Agregar Cliente
+        </h2>
+
+        <form id="clientForm" novalidate>
+
+            <div class="form-field">
+                <label for="nombre" data-i18n="clients.name">Nombre</label>
+                <input type="text" id="nombre" data-i18n-placeholder="clients.namePlaceholder" placeholder="Nombre" required>
+                <span class="field-error" id="err-nombre"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="apellido1" data-i18n="clients.lastName1">Primer apellido</label>
+                <input type="text" id="apellido1" data-i18n-placeholder="clients.lastName1Placeholder" placeholder="Primer apellido" required>
+                <span class="field-error" id="err-apellido1"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="apellido2" data-i18n="clients.lastName2">Segundo apellido</label>
+                <input type="text" id="apellido2" data-i18n-placeholder="clients.lastName2Placeholder" placeholder="Segundo apellido (opcional)">
+            </div>
+
+            <div class="form-field">
+                <label for="email" data-i18n="clients.email">Correo</label>
+                <input type="email" id="email" data-i18n-placeholder="clients.emailPlaceholder" placeholder="correo@ejemplo.com" required>
+                <span class="field-error" id="err-email"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="telefono" data-i18n="clients.phone">Teléfono</label>
+                <input type="text" id="telefono" data-i18n-placeholder="clients.phonePlaceholder" placeholder="Teléfono" inputmode="numeric">
+                <span class="field-error" id="err-telefono"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="cedula" data-i18n="clients.cedula">Cédula</label>
+                <input type="text" id="cedula" data-i18n-placeholder="clients.cedulaPlaceholder" placeholder="Cédula" inputmode="numeric" required>
+                <span class="field-error" id="err-cedula"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="clave" data-i18n="clients.password">Contraseña</label>
+                <input type="password" id="clave" data-i18n-placeholder="clients.passwordPlaceholder" placeholder="Mínimo 8 caracteres" required minlength="8">
+                <span class="field-error" id="err-clave"></span>
+            </div>
+
+            <div class="form-submit-row">
+                <button type="submit" class="btn-primary" id="submitClientBtn">
+                    <span data-i18n="clients.save">Guardar Cliente</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =====================================
+         LISTA DE CLIENTES
+         ===================================== -->
+
+    <div class="card">
+
+        <div class="card-header-row">
+            <h2 data-i18n="clients.listTitle">
+                Lista de Clientes
+            </h2>
+        </div>
+
+
+        <!-- BÚSQUEDA Y FILTROS -->
+
+        <div class="clients-toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    data-i18n-placeholder="clients.searchPlaceholder"
+                    placeholder="Buscar por nombre, apellido, cédula o correo..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="filter-box">
+
+                <label for="statusFilter" data-i18n="clients.filterStatus">
+                    Estado:
+                </label>
+
+                <select id="statusFilter">
+
+                    <option value="todos" data-i18n="clients.filterAll">
+                        Todos
+                    </option>
+
+                    <option value="activo" data-i18n="clients.filterActive">
+                        Activos
+                    </option>
+
+                    <option value="inactivo" data-i18n="clients.filterInactive">
+                        Inactivos
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLA -->
+
+        <div class="table-responsive">
+
+            <table class="clients-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th data-i18n="clients.colName">Nombre</th>
+                        <th data-i18n="clients.colCedula">Cédula</th>
+                        <th data-i18n="clients.colEmail">Email</th>
+                        <th data-i18n="clients.colPhone">Teléfono</th>
+                        <th data-i18n="clients.colMembership">Membresía</th>
+                        <th data-i18n="clients.colStatus">Estado</th>
+                        <th data-i18n="clients.colActions">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="clientsTable">
+                    <tr class="table-loading-row">
+                        <td colspan="7">
+                            <span class="spinner spinner-dark"></span>
+                            <span data-i18n="clients.loading">Cargando clientes...</span>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINACIÓN -->
+
+        <div class="pagination-container">
+
+            <div
+                id="paginationInfo"
+                class="pagination-info">
+            </div>
+
+            <div
+                id="pagination"
+                class="pagination">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================
+     MODAL EDITAR CLIENTE
+     ========================================= -->
+
+<div id="editModal" class="app-modal">
+
+    <div class="app-modal-content">
+
+        <button type="button" class="app-modal-close" id="closeEditModal">✕</button>
+
+        <h2 data-i18n="clients.editTitle">Editar Cliente</h2>
+        <p class="modal-subtitle" id="editModalSubtitle"></p>
+
+        <form id="editClientForm" novalidate>
+
+            <input type="hidden" id="edit_id_cliente">
+
+            <div class="form-grid-2">
+
+                <div class="form-field">
+                    <label for="edit_nombre" data-i18n="clients.name">Nombre</label>
+                    <input type="text" id="edit_nombre" required>
+                    <span class="field-error" id="err-edit_nombre"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit_apellido1" data-i18n="clients.lastName1">Primer apellido</label>
+                    <input type="text" id="edit_apellido1" required>
+                    <span class="field-error" id="err-edit_apellido1"></span>
+                </div>
+
+            </div>
+
+            <div class="form-grid-2">
+
+                <div class="form-field">
+                    <label for="edit_apellido2" data-i18n="clients.lastName2">Segundo apellido</label>
+                    <input type="text" id="edit_apellido2">
+                </div>
+
+                <div class="form-field">
+                    <label for="edit_telefono" data-i18n="clients.phone">Teléfono</label>
+                    <input type="text" id="edit_telefono" inputmode="numeric">
+                    <span class="field-error" id="err-edit_telefono"></span>
+                </div>
+
+            </div>
+
+            <div class="form-field">
+                <label for="edit_email" data-i18n="clients.email">Correo</label>
+                <input type="email" id="edit_email" required>
+                <span class="field-error" id="err-edit_email"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="edit_direccion" data-i18n="clients.address">Dirección</label>
+                <input type="text" id="edit_direccion">
+            </div>
+
+            <div class="form-grid-2">
+
+                <div class="form-field">
+                    <label for="edit_peso" data-i18n="clients.weight">Peso (kg)</label>
+                    <input type="number" id="edit_peso" min="0" step="0.1">
+                </div>
+
+                <div class="form-field">
+                    <label for="edit_altura" data-i18n="clients.height">Altura (cm)</label>
+                    <input type="number" id="edit_altura" min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="form-grid-2">
+
+                <div class="form-field">
+                    <label for="edit_objetivo" data-i18n="clients.goal">Objetivo</label>
+                    <input type="text" id="edit_objetivo" data-i18n-placeholder="clients.goalPlaceholder">
+                </div>
+
+                <div class="form-field">
+                    <label for="edit_estado" data-i18n="clients.status">Estado</label>
+                    <select id="edit_estado">
+                        <option value="activo" data-i18n="clients.statusActive">Activo</option>
+                        <option value="inactivo" data-i18n="clients.statusInactive">Inactivo</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="app-modal-actions">
+                <button type="button" class="btn-outline" id="cancelEditBtn" data-i18n="clients.cancel">Cancelar</button>
+                <button type="submit" class="btn-primary" id="saveEditBtn">
+                    <span data-i18n="clients.update">Guardar Cambios</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     MODAL CONFIRMAR ELIMINACIÓN
+     ========================================= -->
+
+<div id="confirmModal" class="app-modal">
+
+    <div class="app-modal-content" style="max-width: 400px;">
+
+        <button type="button" class="app-modal-close" id="closeConfirmModal">✕</button>
+
+        <h2 data-i18n="clients.confirmDeleteTitle">Eliminar cliente</h2>
+        <p class="modal-subtitle" id="confirmModalText" data-i18n="clients.confirmDeleteText">
+            Esta acción no se puede deshacer. ¿Deseas continuar?
+        </p>
+
+        <div class="app-modal-actions">
+            <button type="button" class="btn-outline" id="cancelDeleteBtn" data-i18n="clients.cancel">Cancelar</button>
+            <button type="button" class="btn-danger" id="confirmDeleteBtn" data-i18n="clients.delete">Eliminar</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CONTENEDOR DE NOTIFICACIONES -->
+<div id="toastContainer" class="toast-container"></div>
+
+
+<script src="../js/i18n.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/clientes.js"></script>
+
+</body>
+
+</html>

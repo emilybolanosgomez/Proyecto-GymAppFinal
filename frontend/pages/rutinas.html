@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rutinas</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="topbar">
+
+      <h1>Rutinas</h1>
+
+    </div>
+
+
+    <!-- CREAR RUTINA -->
+    <div class="card">
+
+      <h2>Crear Rutina</h2>
+
+      <form id="formRutina">
+
+        <!-- CLIENTE -->
+        <select id="clienteSelect" required>
+          <option value="">
+            Seleccionar cliente
+          </option>
+        </select>
+
+        <!-- ENTRENADOR -->
+        <select id="entrenadorSelect" required>
+          <option value="">
+            Seleccionar entrenador
+          </option>
+        </select>
+
+        <!-- NOMBRE -->
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Nombre rutina"
+          required
+        >
+
+        <!-- OBJETIVO -->
+        <input
+          type="text"
+          id="objetivo"
+          placeholder="Objetivo"
+        >
+
+        <!-- FECHAS -->
+        <input
+          type="date"
+          id="fecha_inicio"
+        >
+
+        <input
+          type="date"
+          id="fecha_fin"
+        >
+
+        <button type="submit">
+          Crear Rutina
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- =========================
+         AGREGAR EJERCICIO
+    ========================== -->
+    <div class="card">
+
+      <h2>Agregar Ejercicio</h2>
+
+      <form id="formEjercicioRutina">
+
+        <!-- RUTINA -->
+        <select id="rutinaSelect" required>
+
+          <option value="">
+            Seleccionar rutina
+          </option>
+
+        </select>
+
+        <!-- EJERCICIO -->
+        <select id="ejercicioSelect" required>
+
+          <option value="">
+            Seleccionar ejercicio
+          </option>
+
+        </select>
+
+        <!-- DIA -->
+        <select id="dia" required>
+
+          <option value="lunes">
+            Lunes
+          </option>
+
+          <option value="martes">
+            Martes
+          </option>
+
+          <option value="miércoles">
+            Miércoles
+          </option>
+
+          <option value="jueves">
+            Jueves
+          </option>
+
+          <option value="viernes">
+            Viernes
+          </option>
+
+          <option value="sábado">
+            Sábado
+          </option>
+
+          <option value="domingo">
+            Domingo
+          </option>
+
+        </select>
+
+        <!-- SERIES -->
+        <input
+          type="number"
+          id="series"
+          placeholder="Series"
+          required
+        >
+
+        <!-- REPETICIONES -->
+        <input
+          type="number"
+          id="repeticiones"
+          placeholder="Repeticiones"
+          required
+        >
+
+        <!-- PESO -->
+        <input
+          type="number"
+          id="peso_kg"
+          placeholder="Peso KG"
+        >
+
+        <!-- OBSERVACIONES -->
+        <input
+          type="text"
+          id="observaciones"
+          placeholder="Observaciones"
+        >
+
+        <button type="submit">
+          Agregar Ejercicio
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- LISTA RUTINAS-->
+    <div class="card">
+
+      <h2>Lista de Rutinas</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Cliente</th>
+
+            <th>Entrenador</th>
+
+            <th>Rutina</th>
+
+            <th>Objetivo</th>
+
+            <th>Estado</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="tablaRutinas">
+
+          <!-- JS -->
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="../js/rutinas.js"></script>
+
+</body>
+</html>

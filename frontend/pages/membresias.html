@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Membresías</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="topbar">
+      <h1>Membresías</h1>
+    </div>
+
+    <!-- FORMULARIO AGREGADO -->
+    <div class="card">
+
+      <h2>Crear Membresía</h2>
+
+      <form id="formMembresia">
+
+        <!-- CLIENTE DROPDOWN -->
+        <select id="clienteSelect" required></select>
+
+        <input type="text" id="nombre" placeholder="Nombre membresía" required>
+
+        <select id="tipo">
+          <option value="mensual">Mensual</option>
+          <option value="trimestral">Trimestral</option>
+          <option value="semestral">Semestral</option>
+          <option value="anual">Anual</option>
+        </select>
+
+        <input type="number" id="duracion" placeholder="Duración (días)" required>
+
+        <input type="date" id="fecha_inicio" required>
+        <input type="date" id="fecha_fin" required>
+
+        <input type="number" id="precio" placeholder="Precio" required>
+
+        <button type="submit">Crear Membresía</button>
+
+      </form>
+
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="card">
+
+      <h2>Lista de Membresías</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Membresía</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Vence</th>
+          </tr>
+        </thead>
+
+        <tbody id="tablaMembresias">
+          <!-- JS -->
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="../js/membresias.js"></script>
+
+</body>
+</html>

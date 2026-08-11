@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="dashboard.title">Dashboard — GymApp</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ============================================ -->
+<!-- SIDEBAR -->
+<!-- ============================================ -->
+
+<nav class="sidebar">
+
+    <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+            🏋️
+        </div>
+
+        <h2>GymApp</h2>
+    </div>
+
+    <span class="sidebar-section" data-i18n="nav.main">
+        Principal
+    </span>
+
+    <a href="./dashboard.html" class="active">
+        <span class="nav-icon">▦</span>
+        <span data-i18n="nav.dashboard">Dashboard</span>
+    </a>
+
+    <a href="./clientes.html">
+        <span class="nav-icon">👥</span>
+        <span data-i18n="nav.clients">Clientes</span>
+    </a>
+
+    <a href="./entrenadores.html">
+        <span class="nav-icon">🏋</span>
+        <span data-i18n="nav.trainers">Entrenadores</span>
+    </a>
+
+    <span class="sidebar-section" data-i18n="nav.management">
+        Gestión
+    </span>
+
+    <a href="./membresias.html">
+        <span class="nav-icon">🎫</span>
+        <span data-i18n="nav.memberships">Membresías</span>
+    </a>
+
+    <a href="./rutinas.html">
+        <span class="nav-icon">📋</span>
+        <span data-i18n="nav.routines">Rutinas</span>
+    </a>
+
+    <a href="./asistencias.html">
+        <span class="nav-icon">✓</span>
+        <span data-i18n="nav.attendance">Asistencias</span>
+    </a>
+
+    <a href="./pagos.html">
+        <span class="nav-icon">💳</span>
+        <span data-i18n="nav.payments">Pagos</span>
+    </a>
+
+    <a href="./progreso.html">
+        <span class="nav-icon">📈</span>
+        <span data-i18n="nav.progress">Progreso</span>
+    </a>
+
+    <!-- CAMBIAR IDIOMA -->
+    <button
+        type="button"
+        id="languageToggle"
+        class="language-toggle"
+        onclick="toggleLanguage()">
+
+        🇺🇸 <span data-i18n="language.button">English</span>
+
+    </button>
+
+    <!-- TEMA -->
+    <button
+      type="button"
+      id="themeToggle"
+     class="theme-toggle">
+      🌙 Oscuro
+    </button>
+
+    <!-- CERRAR SESIÓN -->
+
+    <div class="sidebar-logout">
+
+        <button
+            type="button"
+            onclick="logout()">
+
+            <span>↪</span>
+            <span data-i18n="nav.logout">Cerrar sesión</span>
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ============================================ -->
+<!-- CONTENT -->
+<!-- ============================================ -->
+
+<main class="content">
+
+    <!-- ============================================ -->
+    <!-- TOPBAR -->
+    <!-- ============================================ -->
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+
+            <h1 data-i18n="dashboard.heading">
+                Dashboard
+            </h1>
+
+            <p id="fecha-hoy">
+                Cargando fecha...
+            </p>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <button
+                type="button"
+                class="btn-ghost"
+                onclick="logout()">
+
+                <span data-i18n="nav.logout">
+                    Cerrar sesión
+                </span>
+
+            </button>
+
+
+            <!-- AVATAR / CAMBIAR CONTRASEÑA -->
+
+            <div
+                id="btnCambiarPassword"
+                class="avatar"
+                title="Cambiar contraseña"
+                data-i18n-title="password.change"
+                role="button"
+                tabindex="0">
+
+                AD
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- WELCOME -->
+    <!-- ============================================ -->
+
+    <div class="welcome-banner">
+
+        <div class="welcome-icon">
+            👋
+        </div>
+
+        <div>
+
+            <h2 id="welcome">
+                Cargando...
+            </h2>
+
+            <p data-i18n="dashboard.welcome">
+                Bienvenida al sistema de administración del gimnasio.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- STAT CARDS -->
+    <!-- ============================================ -->
+
+    <div class="cards">
+
+
+        <!-- CLIENTES -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <h3 data-i18n="stats.clients">
+                    Clientes
+                </h3>
+
+                <div class="stat-icon orange">
+                    👥
+                </div>
+
+            </div>
+
+            <p>
+                120
+            </p>
+
+            <div class="stat-sub" data-i18n="stats.clientsSub">
+                +8 este mes
+            </div>
+
+        </div>
+
+
+        <!-- INGRESOS -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <h3 data-i18n="stats.income">
+                    Ingresos
+                </h3>
+
+                <div class="stat-icon green">
+                    💰
+                </div>
+
+            </div>
+
+            <p>
+                $2,400
+            </p>
+
+            <div class="stat-sub" data-i18n="stats.incomeSub">
+                +12% vs mes anterior
+            </div>
+
+        </div>
+
+
+        <!-- RUTINAS -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <h3 data-i18n="stats.routines">
+                    Rutinas
+                </h3>
+
+                <div class="stat-icon blue">
+                    📋
+                </div>
+
+            </div>
+
+            <p>
+                45
+            </p>
+
+            <div class="stat-sub" data-i18n="stats.routinesSub">
+                3 nuevas esta semana
+            </div>
+
+        </div>
+
+
+        <!-- ASISTENCIAS -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <h3 data-i18n="stats.attendance">
+                    Asistencias
+                </h3>
+
+                <div class="stat-icon red">
+                    ✓
+                </div>
+
+            </div>
+
+            <p>
+                87
+            </p>
+
+            <div class="stat-sub" data-i18n="stats.attendanceSub">
+                Hoy
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- ACTIVIDAD RECIENTE -->
+    <!-- ============================================ -->
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2 data-i18n="activity.title">
+                Actividad Reciente
+            </h2>
+
+            <button
+                type="button"
+                class="btn-secondary btn-sm"
+                data-i18n="activity.viewAll">
+
+                Ver todo
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th data-i18n="activity.client">
+                            Cliente
+                        </th>
+
+                        <th data-i18n="activity.action">
+                            Acción
+                        </th>
+
+                        <th data-i18n="activity.membership">
+                            Membresía
+                        </th>
+
+                        <th data-i18n="activity.status">
+                            Estado
+                        </th>
+
+                        <th data-i18n="activity.date">
+                            Fecha
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- MARÍA -->
+
+                    <tr>
+
+                        <td>
+                            <strong style="color:var(--text-primary)">
+                                María López
+                            </strong>
+                        </td>
+
+                        <td data-i18n="activity.renewed">
+                            Renovó membresía
+                        </td>
+
+                        <td>
+                            Plan Premium
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge activa"
+                                data-i18n="status.active">
+
+                                Activa
+
+                            </span>
+
+                        </td>
+
+                        <td data-i18n="date.today914">
+                            Hoy, 9:14 am
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CARLOS -->
+
+                    <tr>
+
+                        <td>
+
+                            <strong style="color:var(--text-primary)">
+                                Carlos Méndez
+                            </strong>
+
+                        </td>
+
+                        <td data-i18n="activity.firstVisit">
+                            Primera visita
+                        </td>
+
+                        <td>
+                            Plan Básico
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge activa"
+                                data-i18n="status.active">
+
+                                Activa
+
+                            </span>
+
+                        </td>
+
+                        <td data-i18n="date.today845">
+                            Hoy, 8:45 am
+                        </td>
+
+                    </tr>
+
+
+                    <!-- ANA -->
+
+                    <tr>
+
+                        <td>
+
+                            <strong style="color:var(--text-primary)">
+                                Ana Torres
+                            </strong>
+
+                        </td>
+
+                        <td data-i18n="activity.expired">
+                            Membresía vencida
+                        </td>
+
+                        <td>
+                            Plan Mensual
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge vencida"
+                                data-i18n="status.expired">
+
+                                Vencida
+
+                            </span>
+
+                        </td>
+
+                        <td data-i18n="date.yesterday">
+                            Ayer
+                        </td>
+
+                    </tr>
+
+
+                    <!-- LUIS -->
+
+                    <tr>
+
+                        <td>
+
+                            <strong style="color:var(--text-primary)">
+                                Luis Ramírez
+                            </strong>
+
+                        </td>
+
+                        <td data-i18n="activity.cancelled">
+                            Canceló plan
+                        </td>
+
+                        <td>
+                            Plan Anual
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge cancelada"
+                                data-i18n="status.cancelled">
+
+                                Cancelada
+
+                            </span>
+
+                        </td>
+
+                        <td data-i18n="date.twoDaysAgo">
+                            Hace 2 días
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+<!-- ====================================================== -->
+
+<!-- MODAL CAMBIAR CONTRASEÑA -->
+
+<!-- ====================================================== -->
+
+<div
+    id="modalPassword"
+    class="password-modal">
+
+<div class="password-modal-content">
+
+
+    <!-- CERRAR -->
+
+    <button
+        type="button"
+        class="password-modal-close"
+        id="cerrarModalPassword">
+
+        ×
+
+    </button>
+
+
+    <!-- HEADER -->
+
+    <div class="password-modal-header">
+
+        <div class="password-icon">
+            🔒
+        </div>
+
+        <div>
+
+            <h2 data-i18n="password.change">
+                Cambiar contraseña
+            </h2>
+
+            <p data-i18n="password.description">
+                Actualiza la contraseña de tu cuenta.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORMULARIO -->
+
+    <form id="formCambiarPassword">
+
+
+        <!-- CONTRASEÑA ACTUAL -->
+
+        <div class="password-field">
+
+            <label
+                for="claveActual"
+                data-i18n="password.current">
+
+                Contraseña actual
+
+            </label>
+
+            <input
+                type="password"
+                id="claveActual"
+                data-i18n-placeholder="password.currentPlaceholder"
+                placeholder="Ingresa tu contraseña actual"
+                autocomplete="current-password"
+                required>
+
+        </div>
+
+
+        <!-- NUEVA CONTRASEÑA -->
+
+        <div class="password-field">
+
+            <label
+                for="nuevaClave"
+                data-i18n="password.new">
+
+                Nueva contraseña
+
+            </label>
+
+            <input
+                type="password"
+                id="nuevaClave"
+                data-i18n-placeholder="password.newPlaceholder"
+                placeholder="Ingresa tu nueva contraseña"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
+        </div>
+
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+
+        <div class="password-field">
+
+            <label
+                for="confirmarClave"
+                data-i18n="password.confirm">
+
+                Confirmar nueva contraseña
+
+            </label>
+
+            <input
+                type="password"
+                id="confirmarClave"
+                data-i18n-placeholder="password.confirmPlaceholder"
+                placeholder="Repite la nueva contraseña"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
+        </div>
+
+
+        <!-- MENSAJE -->
+
+        <p
+            id="passwordMensaje"
+            class="password-mensaje">
+        </p>
+
+
+        <!-- BOTONES -->
+
+        <div class="password-actions">
+
+            <button
+                type="button"
+                class="btn-password-cancel"
+                id="cancelarPassword"
+                data-i18n="password.cancel">
+
+                Cancelar
+
+            </button>
+
+            <button
+                type="submit"
+                class="btn-password-save"
+                data-i18n="password.save">
+
+                Cambiar contraseña
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+
+<!-- SCRIPTS -->
+
+<!-- ====================================================== -->
+
+<script src="../js/auth.js"></script>
+
+<script src="../js/dashboard.js"></script>
+
+<script src="../js/cambiar-password.js"></script>
+
+<!-- IDIOMA -->
+
+<script src="../js/i18n.js"></script>
+
+<!-- TEMA -->
+
+<script src="../js/theme.js"></script>
+
+<!-- ====================================================== -->
+
+<!-- FECHA -->
+
+<!-- ====================================================== -->
+
+<script>
+
+    function actualizarFecha() {
+
+        const idioma =
+            localStorage.getItem('idioma') || 'es';
+
+        const opcionesFecha = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        };
+
+        const elementoFecha =
+            document.getElementById('fecha-hoy');
+
+        if (!elementoFecha) return;
+
+        const locale =
+            idioma === 'en'
+                ? 'en-US'
+                : 'es-CR';
+
+        elementoFecha.textContent =
+            new Date().toLocaleDateString(
+                locale,
+                opcionesFecha
+            );
+    }
+
+    actualizarFecha();
+
+    window.addEventListener(
+        'languageChanged',
+        actualizarFecha
+    );
+
+</script>
+
+</body>
+</html>

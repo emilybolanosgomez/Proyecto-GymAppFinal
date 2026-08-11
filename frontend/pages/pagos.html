@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Pagos</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="topbar">
+
+      <h1>Pagos</h1>
+
+    </div>
+
+
+    <!-- FORM -->
+    <div class="card">
+
+      <h2>Registrar Pago</h2>
+
+      <form id="formPago">
+
+        <select id="clienteSelect" required>
+          <option value="">
+            Seleccionar cliente
+          </option>
+        </select>
+
+        <input
+          type="number"
+          id="monto"
+          placeholder="Monto"
+          required
+        >
+
+        <select id="metodo_pago">
+
+          <option value="efectivo">
+            Efectivo
+          </option>
+
+          <option value="tarjeta">
+            Tarjeta
+          </option>
+
+          <option value="transferencia">
+            Transferencia
+          </option>
+
+          <option value="sinpe">
+            SINPE
+          </option>
+
+        </select>
+
+        <select id="estado">
+
+          <option value="pagado">
+            Pagado
+          </option>
+
+          <option value="pendiente">
+            Pendiente
+          </option>
+
+          <option value="vencido">
+            Vencido
+          </option>
+
+        </select>
+
+        <input
+          type="text"
+          id="descripcion"
+          placeholder="Descripción"
+        >
+
+        <button type="submit">
+          Registrar Pago
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- TABLA -->
+    <div class="card">
+
+      <h2>Historial de Pagos</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Cliente</th>
+
+            <th>Fecha</th>
+
+            <th>Monto</th>
+
+            <th>Método</th>
+
+            <th>Estado</th>
+
+            <th>Descripción</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="tablaPagos">
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="../js/pagos.js"></script>
+
+</body>
+</html>

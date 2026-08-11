@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Entrenadores</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="topbar">
+
+      <h1>Entrenadores</h1>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="card">
+
+      <h2>Crear Entrenador</h2>
+
+      <br>
+
+      <form id="formEntrenador">
+
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Nombre"
+          required
+        >
+
+        <input
+          type="text"
+          id="apellido1"
+          placeholder="Primer apellido"
+          required
+        >
+
+        <input
+          type="text"
+          id="apellido2"
+          placeholder="Segundo apellido"
+        >
+
+        <input
+          type="text"
+          id="cedula"
+          placeholder="Cédula"
+          required
+        >
+
+        <input
+          type="text"
+          id="telefono"
+          placeholder="Teléfono"
+        >
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Correo electrónico"
+          required
+        >
+
+        <input
+          type="text"
+          id="direccion"
+          placeholder="Dirección"
+        >
+
+        <input
+          type="date"
+          id="fecha_nac"
+        >
+
+        <input
+          type="password"
+          id="clave"
+          placeholder="Contraseña"
+          required
+        >
+
+        <input
+          type="text"
+          id="especialidad"
+          placeholder="Especialidad"
+        >
+
+        <button type="submit">
+          Crear Entrenador
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- TABLA -->
+    <div class="card">
+
+      <h2>Lista de Entrenadores</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Nombre</th>
+            <th>Cédula</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Especialidad</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="tablaEntrenadores">
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="../js/entrenadores.js"></script>
+
+</body>
+</html>
